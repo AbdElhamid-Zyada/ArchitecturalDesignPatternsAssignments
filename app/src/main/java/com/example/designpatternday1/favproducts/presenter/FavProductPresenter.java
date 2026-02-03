@@ -7,10 +7,10 @@ import com.example.designpatternday1.repository.RepositoryInterface;
 
 import java.util.List;
 
-public class FavMoviePresenter implements PresenterInterface {
+public class FavProductPresenter implements PresenterInterface {
     private RepositoryInterface repository;
 
-    public FavMoviePresenter(RepositoryInterface repository) {
+    public FavProductPresenter(RepositoryInterface repository) {
         this.repository = repository;
     }
 

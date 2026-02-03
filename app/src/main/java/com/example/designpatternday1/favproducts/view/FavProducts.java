@@ -17,12 +17,12 @@ import com.example.designpatternday1.model.Product;
 
 import java.util.List;
 
-public class FavMoviesAdapter extends RecyclerView.Adapter<FavMoviesAdapter.ViewHolder> {
+public class FavProducts extends RecyclerView.Adapter<FavProducts.ViewHolder> {
     private List<Product> products;
     private Context context;
     private OnFavoriteClickListener listener;
 
-    public FavMoviesAdapter(Context context, List<Product> products, OnFavoriteClickListener listener) {
+    public FavProducts(Context context, List<Product> products, OnFavoriteClickListener listener) {
         this.context = context;
         this.products = products;
         this.listener = listener;

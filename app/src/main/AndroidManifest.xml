@@ -23,7 +23,7 @@
         </activity>
 
         <activity android:name=".allproducts.view.AllProductsActivity" />
-        <activity android:name=".favproducts.view.FavMoviesActivity" />
+        <activity android:name=".favproducts.view.FavProductsActivity" />
     </application>
 
 </manifest>
