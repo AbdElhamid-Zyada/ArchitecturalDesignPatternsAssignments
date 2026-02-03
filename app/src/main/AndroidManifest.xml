@@ -22,8 +22,8 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".allproducts.controller.AllProductsActivity" />
-        <activity android:name=".favproducts.controller.FavoriteProductsActivity" />
+        <activity android:name=".allproducts.view.AllProductsActivity" />
+        <activity android:name=".favproducts.view.FavMoviesActivity" />
     </application>
 
 </manifest>

@@ -1,4 +1,4 @@
-package com.example.designpatternday1.allproducts.controller;
+package com.example.designpatternday1.allproducts.view;
 
 import android.os.Bundle;
 import android.widget.Toast;
@@ -8,20 +8,21 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.designpatternday1.R;
-import com.example.designpatternday1.allproducts.view.OnProductClickListener;
-import com.example.designpatternday1.allproducts.view.ProductAdapter;
+import com.example.designpatternday1.allproducts.presenter.AllProductsPresenter;
+import com.example.designpatternday1.allproducts.presenter.PresenterInterface;
+import com.example.designpatternday1.datasource.local.ProductsLocalDataSource;
+import com.example.designpatternday1.datasource.remote.ProductsRemoteDataSource;
 import com.example.designpatternday1.model.Product;
-import com.example.designpatternday1.model.Repository;
-import com.example.designpatternday1.network.NetworkDelegate;
+import com.example.designpatternday1.repository.RepositoryImp;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class AllProductsActivity extends AppCompatActivity implements NetworkDelegate, OnProductClickListener {
+public class AllProductsActivity extends AppCompatActivity implements ViewInterface, OnProductClicked {
 
     private RecyclerView recyclerView;
     private ProductAdapter adapter;
-    private Repository repository;
+    private PresenterInterface presenter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,23 +35,26 @@ public class AllProductsActivity extends AppCompatActivity implements NetworkDel
         adapter = new ProductAdapter(this, new ArrayList<>(), this);
         recyclerView.setAdapter(adapter);
 
-        repository = Repository.getInstance(this);
-        repository.getProductsFromApi(this);
+        presenter = new AllProductsPresenter(this,
+                RepositoryImp.getInstance(
+                        ProductsLocalDataSource.getInstance(this),
+                        ProductsRemoteDataSource.getInstance()));
+        presenter.getProducts();
     }
 
     @Override
-    public void onSuccessResponse(List<Product> products) {
+    public void showProducts(List<Product> products) {
         adapter.setProducts(products);
     }
 
     @Override
-    public void onFailureResponse(String errorMsg) {
-        Toast.makeText(this, "Error: " + errorMsg, Toast.LENGTH_SHORT).show();
+    public void showError(String error) {
+        Toast.makeText(this, "Error: " + error, Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onProductClick(Product product) {
-        repository.insertProduct(product);
+        presenter.addToFavorite(product);
         Toast.makeText(this, product.getTitle() + " added to favorites", Toast.LENGTH_SHORT).show();
     }
 }

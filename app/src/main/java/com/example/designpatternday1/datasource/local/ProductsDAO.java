@@ -1,4 +1,4 @@
-package com.example.designpatternday1.db;
+package com.example.designpatternday1.datasource.local;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
@@ -12,7 +12,7 @@ import com.example.designpatternday1.model.Product;
 import java.util.List;
 
 @Dao
-public interface ProductDAO {
+public interface ProductsDAO {
     @Query("SELECT * FROM products")
     LiveData<List<Product>> getAllProducts();
 

@@ -6,8 +6,8 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.designpatternday1.allproducts.controller.AllProductsActivity;
-import com.example.designpatternday1.favproducts.controller.FavoriteProductsActivity;
+import com.example.designpatternday1.allproducts.view.AllProductsActivity;
+import com.example.designpatternday1.favproducts.view.FavMoviesActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnFav.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, FavoriteProductsActivity.class);
+            Intent intent = new Intent(MainActivity.this, FavMoviesActivity.class);
             startActivity(intent);
         });
 

@@ -20,9 +20,9 @@ import java.util.List;
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolder> {
     private List<Product> products;
     private Context context;
-    private OnProductClickListener listener;
+    private OnProductClicked listener;
 
-    public ProductAdapter(Context context, List<Product> products, OnProductClickListener listener) {
+    public ProductAdapter(Context context, List<Product> products, OnProductClicked listener) {
         this.context = context;
         this.products = products;
         this.listener = listener;
