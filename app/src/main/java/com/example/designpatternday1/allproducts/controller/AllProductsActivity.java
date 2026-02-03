@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.designpatternday1.R;
 import com.example.designpatternday1.allproducts.view.OnProductClickListener;
 import com.example.designpatternday1.allproducts.view.ProductAdapter;
+import com.example.designpatternday1.datasource.ProductLocalDataSourceImpl;
+import com.example.designpatternday1.datasource.ProductRemoteDataSourceImpl;
 import com.example.designpatternday1.model.Product;
 import com.example.designpatternday1.model.Repository;
 import com.example.designpatternday1.network.NetworkDelegate;
@@ -34,7 +36,9 @@ public class AllProductsActivity extends AppCompatActivity implements NetworkDel
         adapter = new ProductAdapter(this, new ArrayList<>(), this);
         recyclerView.setAdapter(adapter);
 
-        repository = Repository.getInstance(this);
+        repository = Repository.getInstance(
+                ProductRemoteDataSourceImpl.getInstance(),
+                ProductLocalDataSourceImpl.getInstance(this));
         repository.getProductsFromApi(this);
     }
 

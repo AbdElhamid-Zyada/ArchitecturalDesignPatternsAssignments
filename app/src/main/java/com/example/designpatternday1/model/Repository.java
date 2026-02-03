@@ -1,50 +1,45 @@
 package com.example.designpatternday1.model;
 
 import android.content.Context;
-
 import androidx.lifecycle.LiveData;
-
-import com.example.designpatternday1.db.AppDatabase;
-import com.example.designpatternday1.db.ProductDAO;
+import com.example.designpatternday1.datasource.ProductLocalDataSource;
+import com.example.designpatternday1.datasource.ProductLocalDataSourceImpl;
+import com.example.designpatternday1.datasource.ProductRemoteDataSource;
+import com.example.designpatternday1.datasource.ProductRemoteDataSourceImpl;
 import com.example.designpatternday1.network.NetworkDelegate;
-import com.example.designpatternday1.network.ProductClient;
-
 import java.util.List;
 
 public class Repository {
-    private Context context;
-    private ProductDAO productDAO;
-    private ProductClient productClient;
+    private ProductLocalDataSource localDataSource;
+    private ProductRemoteDataSource remoteDataSource;
     private static Repository instance = null;
 
-    private Repository(Context context) {
-        this.context = context;
-        productDAO = AppDatabase.getInstance(context).productDAO();
-        productClient = ProductClient.getInstance();
+    private Repository(ProductRemoteDataSource remoteDataSource, ProductLocalDataSource localDataSource) {
+        this.remoteDataSource = remoteDataSource;
+        this.localDataSource = localDataSource;
     }
 
-    public static synchronized Repository getInstance(Context context) {
+    public static synchronized Repository getInstance(ProductRemoteDataSource remoteDataSource,
+            ProductLocalDataSource localDataSource) {
         if (instance == null) {
-            instance = new Repository(context);
+            instance = new Repository(remoteDataSource, localDataSource);
         }
         return instance;
     }
 
-    // Network calls
     public void getProductsFromApi(NetworkDelegate networkDelegate) {
-        productClient.makeApiCall(networkDelegate);
+        remoteDataSource.getProductsFromApi(networkDelegate);
     }
 
-    // Database calls
     public LiveData<List<Product>> getStoredProducts() {
-        return productDAO.getAllProducts();
+        return localDataSource.getStoredProducts();
     }
 
     public void insertProduct(Product product) {
-        new Thread(() -> productDAO.insertProduct(product)).start();
+        localDataSource.insertProduct(product);
     }
 
     public void deleteProduct(Product product) {
-        new Thread(() -> productDAO.deleteProduct(product)).start();
+        localDataSource.deleteProduct(product);
     }
 }

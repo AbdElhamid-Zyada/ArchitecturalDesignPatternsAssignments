@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.designpatternday1.R;
 import com.example.designpatternday1.favproducts.view.FavoriteAdapter;
 import com.example.designpatternday1.favproducts.view.OnFavoriteClickListener;
+import com.example.designpatternday1.datasource.ProductLocalDataSourceImpl;
+import com.example.designpatternday1.datasource.ProductRemoteDataSourceImpl;
 import com.example.designpatternday1.model.Product;
 import com.example.designpatternday1.model.Repository;
 
@@ -32,7 +34,9 @@ public class FavoriteProductsActivity extends AppCompatActivity implements OnFav
         adapter = new FavoriteAdapter(this, new ArrayList<>(), this);
         recyclerView.setAdapter(adapter);
 
-        repository = Repository.getInstance(this);
+        repository = Repository.getInstance(
+                ProductRemoteDataSourceImpl.getInstance(),
+                ProductLocalDataSourceImpl.getInstance(this));
         repository.getStoredProducts().observe(this, products -> {
             if (products != null) {
                 adapter.setProducts(products);
